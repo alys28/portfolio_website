@@ -13,7 +13,7 @@ const Home = () => {
         </h1>
         <PageNav />
       </Reveal>
-      <div className="mt-5 flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:gap-8">
+      <div className="mt-5 flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:gap-8">
         <div className="flex-1">
           <Reveal
             as="p"
@@ -33,7 +33,7 @@ const Home = () => {
             </Reveal>
           ))}
         </div>
-        <Reveal delay={120} className="shrink-0 self-start">
+        <Reveal delay={120} className="shrink-0">
           <img
             src={profilePic}
             alt="Aly Shariff"
