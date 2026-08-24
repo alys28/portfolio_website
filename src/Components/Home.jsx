@@ -1,5 +1,6 @@
 import { profile } from "../data/content";
 import PageNav from "./PageNav";
+import ContactLinks from "./ContactLinks";
 import Reveal from "./Reveal";
 
 const Home = () => {
@@ -24,6 +25,9 @@ const Home = () => {
           {para}
         </Reveal>
       ))}
+      <Reveal delay={150 + profile.bio.length * 70} className="mt-6">
+        <ContactLinks />
+      </Reveal>
     </section>
   );
 };
