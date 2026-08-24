@@ -8,21 +8,19 @@ repo: https://github.com/alys28/flash_attention_cuda
 
 ## Why I did this
 
-I've spent most of my time a few layers up the stack: training models, evaluating them, writing research code. That work leans on `scaled_dot_product_attention` as a black box that takes tensors and returns tensors, and for a long time I was fine with that. But "fine with that" started to feel like a gap. I could write the attention equation from memory and still not tell you why the fused version is faster, or what "fused" even means at the level of the hardware.
+I've spent most of my time a few layers up the stack: training models, evaluating them, writing experimentation code for research. That work leans on using `scaled_dot_product_attention` as a black box. So this was a deliberate detour into systems out of curiosity. Reimplementing something that already exists is a good way to find out how much of it you actually understood. And this was a very challenging exercise which made me realize that I'm better off staying at the top of the stack, at least for now.
 
-So this was a deliberate detour into systems. Not a library anyone should depend on, but a way to force myself through the details I'd been happy to skip. Reimplementing something that already exists, and exists in a far better version, is a good way to find out how much of it you actually understood. The answer, repeatedly, was less than I thought.
-
-What follows is the derivation as I worked through it, and the parts of the implementation that turned out to be harder than the math.
+What follows is the math and some parts of the implementation as I worked through it.
 
 ## The memory problem
 
-Standard attention has an embarrassing memory problem. The math is innocent enough:
+Standard attention has a memory problem. The math looks simple enough:
 
 $$\text{Attn}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 
-But look at the shape of $QK^T$. With $Q, K \in \mathbb{R}^{N \times d}$, the score matrix $S$ is $N \times N$, quadratic in sequence length and completely independent of head dimension. At $N = 8192$ that's 67 million floats per head, per layer, materialized in memory just to be immediately consumed by a softmax and a matmul.
+But look at the shape of $QK^T$. With $Q, K \in \mathbb{R}^{N \times d}$, the score matrix $S$ is $N \times N$, quadratic in sequence length and completely independent of head dimension. At $N = 8192$ that's 67 million floats per head, per layer, materialized in memory just to be immediately consumed by a softmax and another matmul.
 
-The insight behind Flash Attention is that you never actually need $S$ to exist all at once. You need its *effect* on the output. If you can compute the output block by block, the score matrix stays in fast on-chip memory and never touches HBM.
+The insight behind Flash Attention is that you never actually need $S$ to exist all at once. You need its _effect_ on the output. If you can compute the output block by block, the score matrix stays in fast on-chip memory and never touches HBM.
 
 Getting there requires solving one real problem: softmax refuses to be computed incrementally. Or so it appears.
 
@@ -43,7 +41,7 @@ for k = 1 to N:              # pass 3: normalize
     x[k] = exp(x[k] - m) / l
 ```
 
-Pass 2 depends on the final max from pass 1. Pass 3 depends on the final sum from pass 2. Each pass needs the previous one *finished*, over the whole row. That's exactly the dependency a tiled algorithm can't afford, since you'd need the entire row in memory, which is the thing we're trying to avoid.
+Pass 2 depends on the final max from pass 1. Pass 3 depends on the final sum from pass 2. Each pass needs the previous one _finished_, over the whole row. That's exactly the dependency a tiled algorithm can't afford, since you'd need the entire row in memory, which is the thing we're trying to avoid.
 
 The trick is to notice that the max only enters as a shift, and shifts can be corrected after the fact. Keep a running max $m_i$ and a running sum $\ell_i$, and when the max changes, rescale the sum you've accumulated so far:
 
@@ -67,13 +65,13 @@ $$\tilde{P}^{(j)} = \exp\left(S^{(j)} - m^{(j)}\right), \qquad \ell^{(j)} = e^{m
 
 $$O^{(j)} = \text{diag}\left(e^{m^{(j-1)} - m^{(j)}}\right)O^{(j-1)} + \tilde{P}^{(j)}V_j$$
 
-That $\text{diag}(\cdot)$ is doing something simple dressed up in notation. Multiplying by a diagonal matrix on the left scales each *row* of $O^{(j-1)}$ by its own correction factor. Row $r$ gets $e^{m_r^{(j-1)} - m_r^{(j)}}$, because each row has its own running max. In code it's just a broadcast multiply, no matrix involved:
+That $\text{diag}(\cdot)$ is doing something simple dressed up in notation. Multiplying by a diagonal matrix on the left scales each _row_ of $O^{(j-1)}$ by its own correction factor. Row $r$ gets $e^{m_r^{(j-1)} - m_r^{(j)}}$, because each row has its own running max. In code it's just a broadcast multiply, no matrix involved:
 
 ```python
 o = o * scale[:, None] + tl.dot(p_i, v)
 ```
 
-Note that $O$ stays *unnormalized* the whole way through. Dividing by $\ell$ at every step would mean undoing and redoing the division on each iteration. Instead you divide exactly once, in the epilogue, after the last key block:
+Note that $O$ stays _unnormalized_ the whole way through. Dividing by $\ell$ at every step would mean undoing and redoing the division on each iteration. Instead you divide exactly once, in the epilogue, after the last key block:
 
 $$O_i = \text{diag}\left(\ell^{(T_c)}\right)^{-1} O^{(T_c)}$$
 
@@ -81,7 +79,7 @@ The peak memory is now $O(B_r \times B_c)$ for one score tile instead of $O(N^2)
 
 ## The forward kernel
 
-Triton's programming model maps well onto this. Attention is embarrassingly parallel across batch, head, *and* query block: each query block's output depends only on its own $Q_i$ and the full $K, V$, with no cross-block communication. So the launch grid is three-dimensional, and each program owns one $(batch, head, query block)$ triple:
+Triton's programming model maps well onto this. Attention is embarrassingly parallel across batch, head, _and_ query block: each query block's output depends only on its own $Q_i$ and the full $K, V$, with no cross-block communication. So the launch grid is three-dimensional, and each program owns one $(batch, head, query block)$ triple:
 
 ```python
 grid = lambda args: (
@@ -129,7 +127,7 @@ k_block_ptr = tl.make_block_ptr(
 
 The same fact explains why `.view()` fails on a transposed PyTorch tensor while `.reshape()` works: after a transpose the elements are no longer contiguous in row-major order, so `view` has nothing valid to reinterpret and `reshape` has to allocate.
 
-**Ragged tails.** When `SEQ_LEN` isn't a multiple of `BLOCK_SIZE_KV`, the last block runs off the end of the sequence. Zero-padding the loads isn't enough, because a padded score of $0$ becomes $e^0 = 1$ after exponentiation, which quietly pollutes the normalizer with phantom mass. The fix is to force those positions to $-\infty$ *before* the exponential, so they contribute exactly zero:
+**Ragged tails.** When `SEQ_LEN` isn't a multiple of `BLOCK_SIZE_KV`, the last block runs off the end of the sequence. Zero-padding the loads isn't enough, because a padded score of $0$ becomes $e^0 = 1$ after exponentiation, which quietly pollutes the normalizer with phantom mass. The fix is to force those positions to $-\infty$ _before_ the exponential, so they contribute exactly zero:
 
 ```python
 kv_positions = kv_block_start + tl.arange(0, BLOCK_SIZE_KV)
@@ -167,7 +165,7 @@ The scalar $D_i := P_i^T dP_i$ turns out to have a much cheaper form. Substituti
 
 $$D_i = \sum_j \frac{e^{q_i^T k_j}}{\ell_i} \, dO_i^T v_j = dO_i^T \left(\sum_j \frac{e^{q_i^T k_j}}{\ell_i} v_j\right) = dO_i^T O_i$$
 
-$D_i$ is just the row-wise dot product of $dO$ with the *already-computed output* $O$. No softmax, no scores, just a cheap elementwise multiply and row sum, which is why it gets its own tiny preprocessing kernel:
+$D_i$ is just the row-wise dot product of $dO$ with the _already-computed output_ $O$. No softmax, no scores, just a cheap elementwise multiply and row sum, which is why it gets its own tiny preprocessing kernel:
 
 ```python
 D_i = tl.sum(dOi * O_i, axis=1)
@@ -191,7 +189,7 @@ The thing I was after wasn't a working kernel, since a working kernel already sh
 
 A few that stuck:
 
-**The bottleneck usually isn't arithmetic.** Flash Attention does *more* floating-point work than the naive version. The backward pass recomputes $P$ from scratch rather than storing it, and the whole thing is still faster, because it stops moving data between HBM and SRAM. Reading that in a paper is not the same as watching your own kernel's structure be dictated, line by line, by what fits in shared memory.
+**The bottleneck usually isn't arithmetic.** Flash Attention does _more_ floating-point work than the naive version. The backward pass recomputes $P$ from scratch rather than storing it, and the whole thing is still faster, because it stops moving data between HBM and SRAM. Reading that in a paper is not the same as watching your own kernel's structure be dictated, line by line, by what fits in shared memory.
 
 **Memory layout is a first-class concern.** I understood strides abstractly before this. I understand them differently now that I've spent an evening on a bug that was just a stride computed against the wrong dimension. Transposing $K$ for free by swapping shape and strides, and seeing why `.view()` fails where `.reshape()` succeeds, made a PyTorch error message I'd hit for years finally make sense.
 

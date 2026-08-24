@@ -16,7 +16,22 @@
   --container-content: 44rem;
 }
 
+/* Dark palette. Every color on the page resolves through these four
+   tokens, so following the system preference is a matter of restating
+   them — the ink/paper relationship inverts, and the warm gray cast is
+   kept rather than going to pure black. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #161513;
+    --color-ink: #eceae4;
+    --color-muted: #a09b92;
+    --color-rule: #333029;
+  }
+}
+
 html {
+  /* Tells the browser to render scrollbars and native controls to match. */
+  color-scheme: light dark;
   scroll-behavior: smooth;
 }
 
