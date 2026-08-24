@@ -20,12 +20,11 @@ export const education = {
 
 export const experience = [
   {
-    role: "Researcher Intern",
+    role: "Research Scientist Intern",
     org: "Baseten",
     summary:
       "Incoming researcher on post-training: KV cache compression, continual learning, and long-horizon RL.",
     url: "https://www.baseten.co",
-    location: "San Francisco, CA",
     period: "Sep 2026 – Dec 2026",
     note: "Incoming",
   },
@@ -35,22 +34,19 @@ export const experience = [
     summary: "Latent self-correcting diffusion for image editing.",
     url: "https://vectorinstitute.ai",
     sub: "with Prof. Pascal Poupart",
-    location: "Toronto, ON",
     period: "Jan 2026 – Present",
   },
   {
     role: "Research Collaborator",
-    org: "Mila – Quebec AI Institute",
+    org: "Mila",
     summary: "Published LLM benchmark paper for SVG generation.",
     url: "https://mila.quebec",
-    location: "Montreal, QC (Remote)",
     period: "Jul 2025 – Sep 2025",
   },
   {
     role: "Software Engineer Intern",
     org: "8090",
     summary: "Shipped browser and code search engine agents.",
-    location: "Toronto, ON",
     period: "May 2025 – Aug 2025",
   },
   {
@@ -59,7 +55,6 @@ export const experience = [
     summary:
       "First-author paper on a novel hypothesis testing framework for evaluating continuously updated probabilistic forecasts.",
     sub: "with Prof. Greg Rice and Jeffrey Negrea",
-    location: "Waterloo, ON",
     period: "Jan 2025 – May 2026",
   },
   {
@@ -67,7 +62,6 @@ export const experience = [
     org: "TD Bank",
     summary: "Fine-tuned an LLM for explainable phishing detection.",
     sub: "TD Invent, Enterprise Innovation",
-    location: "Toronto, ON",
     period: "May 2024 – Aug 2024",
   },
 ];

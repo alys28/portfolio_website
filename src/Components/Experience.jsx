@@ -8,9 +8,7 @@ const Experience = () => {
         {experience.map((job) => (
           <li key={`${job.org}-${job.period}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="text-base font-medium">
-                {job.role}
-                <span className="text-muted"> · </span>
+              <h3 className="text-[17px] font-semibold tracking-tight">
                 {job.url ? (
                   <a
                     href={job.url}
@@ -26,9 +24,9 @@ const Experience = () => {
               </h3>
               <span className="font-mono text-xs text-muted">{job.period}</span>
             </div>
-            <p className="mt-1 text-xs text-muted">
-              {job.sub ? `${job.sub} · ` : ""}
-              {job.location}
+            <p className="mt-1 text-[13px] text-muted">
+              {job.role}
+              {job.sub ? ` · ${job.sub}` : ""}
               {job.note ? ` · ${job.note}` : ""}
             </p>
             {job.summary && (
