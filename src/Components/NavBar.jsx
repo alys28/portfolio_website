@@ -20,14 +20,6 @@ const NavBar = () => {
           <NavLink to="/blog" className={linkClass}>
             Blog
           </NavLink>
-          <a
-            href="https://github.com/alys28"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-muted transition-colors hover:text-ink"
-          >
-            GitHub
-          </a>
         </nav>
       </div>
     </header>
