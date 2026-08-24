@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -11,6 +11,7 @@
   --color-rule: #dedbd4;
   --color-seal: #dcd8ce;
   --color-flap: #cfcabd;
+  --font-script: "Cormorant Garamond", "Newsreader", Georgia, serif;
 
   --container-content: 44rem;
 }
@@ -26,95 +27,94 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Opening seal: the flap hinges up, the body drops away, and the page
-   behind it settles in. Runs once per session; skipped entirely when the
-   visitor prefers reduced motion. */
-@keyframes intro-flap-open {
-  0% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
-  60% {
-    opacity: 1;
+
+/* Opening curtain: a cursive "Welcome" holds, then the cover splits down
+   the middle and both halves slide off to reveal the page behind. */
+@keyframes intro-slide-left {
+  0%,
+  58% {
+    transform: translateX(0);
   }
   100% {
-    transform: rotateX(-115deg);
-    opacity: 0;
+    transform: translateX(-101%);
   }
 }
 
-@keyframes intro-body-drop {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
+@keyframes intro-slide-right {
+  0%,
+  58% {
+    transform: translateX(0);
   }
   100% {
-    transform: translateY(105%);
-    opacity: 0;
+    transform: translateX(101%);
   }
 }
 
-@keyframes intro-content-in {
+@keyframes intro-word-in {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
+    letter-spacing: 0.16em;
   }
-  100% {
+  30%,
+  70% {
     opacity: 1;
     transform: translateY(0);
+    letter-spacing: 0.06em;
+  }
+  100% {
+    opacity: 0.85;
+    letter-spacing: 0.05em;
   }
 }
 
-.intro-flap {
-  transform-origin: top center;
-  animation: intro-flap-open 0.75s cubic-bezier(0.6, 0.02, 0.3, 1) forwards;
-  will-change: transform, opacity;
+.intro-panel {
+  /* Each panel shows only its own half of the word; without this the two
+     copies read as two separate words sliding apart. */
+  overflow: hidden;
+  animation-duration: 3s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+  animation-fill-mode: forwards;
+  will-change: transform;
 }
 
-.intro-overlay {
-  animation: intro-body-drop 0.7s cubic-bezier(0.55, 0.05, 0.3, 1) 0.45s forwards;
-  will-change: transform, opacity;
+.intro-panel-left {
+  animation-name: intro-slide-left;
+  box-shadow: 1px 0 0 var(--color-rule);
 }
 
-.intro-stage {
-  perspective: 1400px;
+.intro-panel-right {
+  animation-name: intro-slide-right;
 }
 
-/* The flap's lower edge, and the creases on the body, are what make the
-   motion read as an envelope rather than a blank panel. */
-.fill-flap {
-  fill: var(--color-flap);
+/* Each panel renders the full word but shows only its own half, so the
+   letters split cleanly at the seam as the panels part. */
+.intro-word {
+  position: absolute;
+  top: 50%;
+  width: 100vw;
+  text-align: center;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.75rem, 9vw, 6rem);
+  color: var(--color-ink);
+  white-space: nowrap;
+  transform: translateY(-50%);
+  animation: intro-word-in 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.stroke-flapline {
-  stroke: color-mix(in srgb, var(--color-ink) 30%, transparent);
-  stroke-width: 1px;
+.intro-word-left {
+  left: 0;
 }
 
-/* The lower panels of the envelope, meeting in a soft V. */
-.intro-seam {
-  background-image: linear-gradient(
-      to bottom right,
-      transparent calc(50% - 0.5px),
-      color-mix(in srgb, var(--color-ink) 16%, transparent) 50%,
-      transparent calc(50% + 0.5px)
-    ),
-    linear-gradient(
-      to bottom left,
-      transparent calc(50% - 0.5px),
-      color-mix(in srgb, var(--color-ink) 16%, transparent) 50%,
-      transparent calc(50% + 0.5px)
-    );
-}
-
-.intro-content {
-  animation: intro-content-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s both;
+.intro-word-right {
+  right: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-flap,
-  .intro-overlay,
-  .intro-content {
+  .intro-panel,
+  .intro-word {
     animation: none;
   }
 }
