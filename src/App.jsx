@@ -15,7 +15,7 @@ function App() {
     <IntroContext.Provider value={introPlaying}>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="intro-stage flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col">
           <EnvelopeIntro playing={introPlaying} />
           <main className="mx-auto w-full max-w-content flex-1 px-6">
             <Routes>

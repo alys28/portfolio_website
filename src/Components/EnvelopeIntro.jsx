@@ -75,16 +75,38 @@ const EnvelopeIntro = ({ playing }) => {
     >
       {/* Left half of the cover. */}
       <div className="intro-panel intro-panel-left absolute inset-y-0 left-0 w-1/2 bg-paper">
-        {/* "Welcome" is split across the two panels: each holds the whole
-            word, clipped to its side, so the text tears apart as they part. */}
-        <span className="intro-word intro-word-left">Welcome</span>
+        {/* Both panels hold the identical stage, each clipped to its own
+            side, so the whole composition tears apart at the seam. */}
+        <IntroStage side="left" />
       </div>
       {/* Right half. */}
       <div className="intro-panel intro-panel-right absolute inset-y-0 right-0 w-1/2 bg-paper">
-        <span className="intro-word intro-word-right">Welcome</span>
+        <IntroStage side="right" />
       </div>
     </div>
   );
 };
+
+const WORD = "Welcome";
+
+// The composition behind the seam: a rule that draws itself, the word
+// rising letter by letter, and a small caption underneath.
+const IntroStage = ({ side }) => (
+  <div className={`intro-composition intro-composition-${side}`}>
+    <span className="intro-rule intro-rule-top" />
+    <span className="intro-word">
+      {WORD.split("").map((letter, i) => (
+        <span
+          key={`${letter}-${i}`}
+          className="intro-letter"
+          style={{ animationDelay: `${180 + i * 85}ms` }}
+        >
+          {letter}
+        </span>
+      ))}
+    </span>
+    <span className="intro-rule intro-rule-bottom" />
+  </div>
+);
 
 export default EnvelopeIntro;
