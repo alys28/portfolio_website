@@ -10,7 +10,7 @@ const Home = () => {
         </h1>
         <PageNav />
       </div>
-      <p className="mt-4 max-w-[32rem] text-base leading-relaxed text-ink">
+      <p className="mt-4 text-pretty text-base leading-relaxed text-ink">
         {profile.tagline}
       </p>
     </section>
