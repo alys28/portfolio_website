@@ -32,8 +32,7 @@ export const experience = [
   {
     role: "Research Intern",
     org: "Vector Institute",
-    summary:
-      "Latent self-correcting diffusion for image editing.",
+    summary: "Latent self-correcting diffusion for image editing.",
     url: "https://vectorinstitute.ai",
     sub: "with Prof. Pascal Poupart",
     location: "Toronto, ON",
@@ -42,8 +41,7 @@ export const experience = [
   {
     role: "Research Collaborator",
     org: "Mila – Quebec AI Institute",
-    summary:
-      "Published LLM benchmark paper for SVG generation.",
+    summary: "Published LLM benchmark paper for SVG generation.",
     url: "https://mila.quebec",
     location: "Montreal, QC (Remote)",
     period: "Jul 2025 – Sep 2025",
@@ -51,8 +49,7 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "8090",
-    summary:
-      "Shipped browser and code search engine agents.",
+    summary: "Shipped browser and code search engine agents.",
     location: "Toronto, ON",
     period: "May 2025 – Aug 2025",
   },
@@ -68,8 +65,7 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "TD Bank",
-    summary:
-      "Fine-tuned an LLM for explainable phishing detection.",
+    summary: "Fine-tuned an LLM for explainable phishing detection.",
     sub: "TD Invent, Enterprise Innovation",
     location: "Toronto, ON",
     period: "May 2024 – Aug 2024",
@@ -84,8 +80,7 @@ export const publications = [
       "Juan A. Rodriguez, Haotian Zhang, Abhay Puri, et al. (incl. Aly Shariff)",
     venue: "EMNLP 2026",
     date: "Feb 2026",
-    summary:
-      "A benchmark for whether models can actually draw with code, not just describe pictures.",
+    summary: "A benchmark for whether models can accurately generate SVG code.",
     url: "https://arxiv.org/abs/2603.29852",
   },
   {
@@ -114,4 +109,3 @@ export const projects = [
     url: "https://github.com/alys28",
   },
 ];
-
