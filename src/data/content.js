@@ -20,78 +20,56 @@ export const experience = [
     role: "Researcher Intern",
     org: "Baseten",
     summary:
-      "Making large models cheaper to serve and better at staying coherent over long tasks.",
+      "Incoming researcher on post-training: KV cache compression, continual learning, and long-horizon RL.",
     url: "https://www.baseten.co",
     location: "San Francisco, CA",
     period: "Sep 2026 – Dec 2026",
     note: "Incoming",
-    points: [
-      "Incoming researcher on post-training: KV cache compression, continual learning, and long-horizon RL.",
-    ],
   },
   {
     role: "Research Intern",
     org: "Vector Institute",
     summary:
-      "Teaching image models to notice their own mistakes and fix them mid-generation.",
+      "Latent self-correcting diffusion for image editing.",
     url: "https://vectorinstitute.ai",
     sub: "with Prof. Pascal Poupart",
     location: "Toronto, ON",
     period: "Jan 2026 – Present",
-    points: [
-      "Co-developed a novel self-correcting latent diffusion model and implemented a GRPO-based post-training strategy, improving puzzle-solving accuracy with image generation by 25%.",
-      "Built a 200K-sample dataset across 7 visual puzzle types with custom reward functions for DPO fine-tuning, plus a unified evaluation pipeline for frontier models that revealed fundamental reasoning failures and informed modeling decisions.",
-    ],
   },
   {
     role: "Research Collaborator",
     org: "Mila – Quebec AI Institute",
     summary:
-      "Getting vision models to write SVG code, and figuring out where they fall apart.",
+      "Published LLM benchmark paper for SVG generation.",
     url: "https://mila.quebec",
     location: "Montreal, QC (Remote)",
     period: "Jul 2025 – Sep 2025",
-    points: [
-      "Fine-tuned VLMs on a 2M+ dataset for SVG generation, annotated via a distributed vLLM captioning pipeline, identifying failure modes that informed a subsequent GRPO-based approach for the VectorGym benchmark.",
-    ],
   },
   {
     role: "Software Engineer Intern",
     org: "8090",
     summary:
-      "Built the tooling that tells you whether an AI agent is actually working.",
+      "Shipped browser and code search engine agents.",
     location: "Toronto, ON",
     period: "May 2025 – Aug 2025",
-    points: [
-      "Shipped a browser UI testing agent and an LLM code-search engine for retrieval, reaching 90% accuracy across large codebases.",
-      "Designed end-to-end evaluation and observability tooling for agentic AI workflows, reducing inference latency and operational costs by 70% while improving model accuracy by 80%.",
-    ],
   },
   {
     role: "Machine Learning Researcher",
     org: "University of Waterloo",
     summary:
-      "Answering a statistics question: when a forecast keeps updating, how do you score it?",
+      "First-author paper on a novel hypothesis testing framework for evaluating continuously updated probabilistic forecasts.",
     sub: "with Prof. Greg Rice and Jeffrey Negrea",
     location: "Waterloo, ON",
     period: "Jan 2025 – May 2026",
-    points: [
-      "First-author paper on a hypothesis testing framework for evaluating continuously updated probabilistic forecasts.",
-      "Led implementation and validation — trained and benchmarked 7 ML models against ESPN's NFL forecast, matching Brier score within 0.2% using only public play-by-play data.",
-    ],
   },
   {
     role: "Software Engineer Intern",
     org: "TD Bank",
     summary:
-      "Catching phishing emails with a model that explains why it flagged them.",
+      "Fine-tuned an LLM for explainable phishing detection.",
     sub: "TD Invent, Enterprise Innovation",
     location: "Toronto, ON",
     period: "May 2024 – Aug 2024",
-    points: [
-      "Fine-tuned an LLM for explainable phishing detection (97% accuracy) and deployed it as an Outlook extension.",
-      "Trained an RL agent on Monte Carlo simulations for financial decision-making, optimizing for personal budgeting.",
-    ],
   },
 ];
 

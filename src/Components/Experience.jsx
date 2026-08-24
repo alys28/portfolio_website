@@ -4,7 +4,7 @@ import Section from "./Section";
 const Experience = () => {
   return (
     <Section title="Experience">
-      <ol className="space-y-10">
+      <ol className="space-y-7">
         {experience.map((job) => (
           <li key={`${job.org}-${job.period}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -32,20 +32,10 @@ const Experience = () => {
               {job.note ? ` · ${job.note}` : ""}
             </p>
             {job.summary && (
-              <p className="mt-3 text-sm leading-relaxed text-ink">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {job.summary}
               </p>
             )}
-            <ul className="mt-3 space-y-2">
-              {job.points.map((point) => (
-                <li
-                  key={point}
-                  className="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-rule"
-                >
-                  {point}
-                </li>
-              ))}
-            </ul>
           </li>
         ))}
       </ol>
