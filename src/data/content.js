@@ -36,7 +36,6 @@ export const experience = [
     role: "Research Intern",
     org: "Vector Institute",
     summary: "Latent self-correcting diffusion for image editing.",
-    url: "https://vectorinstitute.ai",
     sub: "with Prof. Pascal Poupart",
     period: "Jan 2026 – Present",
   },
@@ -44,13 +43,13 @@ export const experience = [
     role: "Research Collaborator",
     org: "Mila",
     summary: "Published LLM benchmark paper for SVG generation.",
-    url: "https://mila.quebec",
     period: "Jul 2025 – Sep 2025",
   },
   {
     role: "Software Engineer Intern",
     org: "8090",
     summary: "Shipped browser and code search engine agents.",
+    url: "https://www.8090.ai/",
     period: "May 2025 – Aug 2025",
   },
   {
