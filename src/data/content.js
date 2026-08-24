@@ -92,13 +92,13 @@ export const projects = [
     name: "Flash Attention Triton Kernel",
     desc:
       "Forward and backward passes in Triton with online softmax, memory tiling, and custom mask support.",
-    url: "https://github.com/alys28",
+    url: "https://github.com/alys28/flash_attention_cuda",
   },
   {
     name: "Artificial Sign Language",
     meta: "ISEF 2023",
     desc:
       "LSTM and CNN models for real-time sign-language-to-English translation across 25 gestures. Represented Team Canada at ISEF.",
-    url: "https://github.com/alys28",
+    url: "https://isef.net/project/robo053t-artificial-sign-language",
   },
 ];
