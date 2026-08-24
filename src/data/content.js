@@ -2,6 +2,10 @@ export const profile = {
   name: "Aly Shariff",
   tagline:
     "CS + Physics at UWaterloo. ML researcher in post-training and diffusion models.",
+  bio: [
+    "I work on making models better after they are trained — post-training methods like GRPO and DPO, reward design, and the evaluation pipelines that tell you whether any of it actually helped. Lately that has meant self-correcting latent diffusion for image editing at the Vector Institute, and KV cache compression and long-horizon RL as an incoming researcher at Baseten.",
+    "I care about the parts people skip. Most of my work starts with building the dataset and the eval harness first, because that is usually where the real failure modes turn up. I also like going a level down when it matters — writing Flash Attention in Triton, or a small transformer library in C++ — to understand what the abstractions are hiding.",
+  ],
   email: "ashariff@uwaterloo.ca",
   github: "https://github.com/alys28",
   linkedin: "https://www.linkedin.com/in/aly-shariff",
@@ -87,18 +91,23 @@ export const publications = [
   },
 ];
 
-export const projects = [
+export const awards = [
   {
-    name: "Flash Attention Triton Kernel",
-    desc:
-      "Forward and backward passes in Triton with online softmax, memory tiling, and custom mask support.",
-    url: "https://github.com/alys28/flash_attention_cuda",
+    name: "Regeneron ISEF Finalist",
+    meta: "2023",
+    desc: "Represented Team Canada in Dallas with a sign-language translation model, taking home $15K+ in awards.",
+    url: "https://isef.net/project/robo053t-artificial-sign-language",
   },
   {
-    name: "Artificial Sign Language",
-    meta: "ISEF 2023",
-    desc:
-      "LSTM and CNN models for real-time sign-language-to-English translation across 25 gestures. Represented Team Canada at ISEF.",
-    url: "https://isef.net/project/robo053t-artificial-sign-language",
+    name: "Hack the North Finalist",
+    meta: "2023",
+    desc: "Three computer vision models tracking road infrastructure, signage, and the car ahead to score driving quality.",
+    url: "https://github.com/alys28/htn2023",
+  },
+  {
+    name: "UofTHacks — Cohere First Prize",
+    meta: "2024",
+    desc: "First place in Cohere's challenge.",
+    url: null,
   },
 ];

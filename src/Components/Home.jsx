@@ -14,6 +14,16 @@ const Home = () => {
       <Reveal as="p" delay={90} className="mt-4 text-pretty text-base leading-relaxed text-ink">
         {profile.tagline}
       </Reveal>
+      {profile.bio.map((para, i) => (
+        <Reveal
+          as="p"
+          key={i}
+          delay={150 + i * 70}
+          className="mt-4 text-[15px] leading-relaxed text-muted"
+        >
+          {para}
+        </Reveal>
+      ))}
     </section>
   );
 };

@@ -1,7 +1,7 @@
 import Home from "../Components/Home";
 import Experience from "../Components/Experience";
 import Publications from "../Components/Publications";
-import Projects from "../Components/Projects";
+import Awards from "../Components/Awards";
 
 const HomePage = () => {
   return (
@@ -9,7 +9,7 @@ const HomePage = () => {
       <Home />
       <Experience />
       <Publications />
-      <Projects />
+      <Awards />
     </>
   );
 };

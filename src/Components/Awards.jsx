@@ -1,36 +1,36 @@
-import { projects } from "../data/content";
+import { awards } from "../data/content";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
-const Projects = () => {
+const Awards = () => {
   return (
-    <Section title="Projects">
+    <Section title="Awards">
       <ol className="space-y-8">
-        {projects.map((project, i) => (
-          <Reveal as="li" key={project.name} delay={i * 70}>
+        {awards.map((award, i) => (
+          <Reveal as="li" key={award.name} delay={i * 70}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-base font-medium">
-                {project.url ? (
+                {award.url ? (
                   <a
-                    href={project.url}
+                    href={award.url}
                     target="_blank"
                     rel="noreferrer"
                     className="underline underline-offset-4 decoration-rule hover:decoration-ink"
                   >
-                    {project.name}
+                    {award.name}
                   </a>
                 ) : (
-                  project.name
+                  award.name
                 )}
               </h3>
-              {project.meta && (
+              {award.meta && (
                 <span className="font-mono text-xs text-muted">
-                  {project.meta}
+                  {award.meta}
                 </span>
               )}
             </div>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              {project.desc}
+              {award.desc}
             </p>
           </Reveal>
         ))}
@@ -39,4 +39,4 @@ const Projects = () => {
   );
 };
 
-export default Projects;
+export default Awards;
