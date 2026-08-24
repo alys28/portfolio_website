@@ -3,8 +3,7 @@ export const profile = {
   tagline:
     "CS + Physics at UWaterloo. ML researcher in post-training and diffusion models.",
   bio: [
-    "I work on making models better after they are trained — post-training methods like GRPO and DPO, reward design, and the evaluation pipelines that tell you whether any of it actually helped. Lately that has meant self-correcting latent diffusion for image editing at the Vector Institute, and KV cache compression and long-horizon RL as an incoming researcher at Baseten.",
-    "I care about the parts people skip. Most of my work starts with building the dataset and the eval harness first, because that is usually where the real failure modes turn up. I also like going a level down when it matters — writing Flash Attention in Triton, or a small transformer library in C++ — to understand what the abstractions are hiding.",
+    "I'm fascinated by how machine learning models learn, reason, and improve themselves. My research centers on post-training methods, generative modeling, and building rigorous ways to evaluate whether models actually understand what they're doing, rather than just performing well on paper. I'm especially drawn to problems at the intersection of reinforcement learning and generative models, where small architectural or training choices can unlock surprising new capabilities.",
   ],
   email: "ashariff@uwaterloo.ca",
   github: "https://github.com/alys28",
