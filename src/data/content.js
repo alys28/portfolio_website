@@ -101,13 +101,13 @@ export const awards = [
   {
     name: "Hack the North Finalist",
     meta: "2023",
-    desc: "Three computer vision models tracking road infrastructure, signage, and the car ahead to score driving quality.",
-    url: "https://github.com/alys28/htn2023",
+    desc: "Three computer vision models tracking road infrastructure, signage, and the environment ahead to score driving quality.",
+    url: "https://devpost.com/software/drive-sense",
   },
   {
     name: "UofTHacks — Cohere First Prize",
     meta: "2024",
-    desc: "First place in Cohere's challenge.",
-    url: null,
+    desc: "retro.act: brings old photos to life by matching them to music with Cohere's classification and RAG, then animating them with the dance moves to match.",
+    url: "https://devpost.com/software/retro-act",
   },
 ];
