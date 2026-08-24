@@ -91,13 +91,15 @@ export const publications = [
 export const projects = [
   {
     name: "Flash Attention Triton Kernel",
-    desc: "Wrote attention from scratch at the GPU level to understand what makes it fast.",
+    desc:
+      "Forward and backward passes in Triton with online softmax, memory tiling, and custom mask support.",
     url: "https://github.com/alys28",
   },
   {
     name: "Artificial Sign Language",
     meta: "ISEF 2023",
-    desc: "A camera that reads sign language and types out what it sees. Took it to ISEF with Team Canada.",
+    desc:
+      "LSTM and CNN models for real-time sign-language-to-English translation across 25 gestures. Represented Team Canada at ISEF.",
     url: "https://github.com/alys28",
   },
 ];
