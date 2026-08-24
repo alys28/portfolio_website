@@ -7,7 +7,7 @@ const Footer = () => {
         <p>© {new Date().getFullYear()} Aly Shariff</p>
         <div className="flex gap-4">
           <a className="hover:text-ink" href={`mailto:${profile.email}`}>
-            Email
+            {profile.email}
           </a>
           <a
             className="hover:text-ink"
@@ -31,7 +31,7 @@ const Footer = () => {
             target="_blank"
             rel="noreferrer"
           >
-            Scholar
+            Google Scholar
           </a>
           <a
             className="hover:text-ink"
