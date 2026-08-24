@@ -1,4 +1,4 @@
-import { profile, education } from "../data/content";
+import { profile } from "../data/content";
 
 const Home = () => {
   return (
@@ -9,7 +9,6 @@ const Home = () => {
       <p className="mt-4 max-w-[32rem] text-base leading-relaxed text-ink">
         {profile.tagline}
       </p>
-      <p className="mt-2 font-mono text-xs text-muted">{education.period}</p>
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <a className="underline underline-offset-4 decoration-rule hover:decoration-ink" href={`mailto:${profile.email}`}>
           {profile.email}
