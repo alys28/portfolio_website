@@ -1,7 +1,7 @@
 import { profile } from "../data/content";
 
 const links = [
-  { label: profile.email, href: `mailto:${profile.email}` },
+  { label: "Email", href: `mailto:${profile.email}` },
   { label: "GitHub", href: profile.github },
   { label: "LinkedIn", href: profile.linkedin },
   { label: "Google Scholar", href: profile.scholar },
