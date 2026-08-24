@@ -61,7 +61,6 @@ export const experience = [
     role: "Software Engineer Intern",
     org: "TD Bank",
     summary: "Fine-tuned an LLM for explainable phishing detection.",
-    sub: "TD Invent, Enterprise Innovation",
     period: "May 2024 – Aug 2024",
   },
 ];
