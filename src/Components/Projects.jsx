@@ -1,12 +1,13 @@
 import { projects } from "../data/content";
 import Section from "./Section";
+import Reveal from "./Reveal";
 
 const Projects = () => {
   return (
     <Section title="Projects">
       <ol className="space-y-8">
-        {projects.map((project) => (
-          <li key={project.name}>
+        {projects.map((project, i) => (
+          <Reveal as="li" key={project.name} delay={i * 70}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-base font-medium">
                 {project.url ? (
@@ -31,7 +32,7 @@ const Projects = () => {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {project.desc}
             </p>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

@@ -1,12 +1,13 @@
 import { publications } from "../data/content";
 import Section from "./Section";
+import Reveal from "./Reveal";
 
 const Publications = () => {
   return (
     <Section title="Publications">
       <ol className="space-y-6">
-        {publications.map((pub) => (
-          <li key={pub.title}>
+        {publications.map((pub, i) => (
+          <Reveal as="li" key={pub.title} delay={i * 70}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="max-w-[34rem] text-base font-medium leading-snug">
                 {pub.url ? (
@@ -31,7 +32,7 @@ const Publications = () => {
                 {pub.summary}
               </p>
             )}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

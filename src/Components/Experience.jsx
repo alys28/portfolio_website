@@ -1,12 +1,13 @@
 import { experience } from "../data/content";
 import Section from "./Section";
+import Reveal from "./Reveal";
 
 const Experience = () => {
   return (
     <Section title="Experience">
       <ol className="space-y-7">
-        {experience.map((job) => (
-          <li key={`${job.org}-${job.period}`}>
+        {experience.map((job, i) => (
+          <Reveal as="li" key={`${job.org}-${job.period}`} delay={i * 70}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-[17px] font-semibold tracking-tight">
                 {job.url ? (
@@ -34,7 +35,7 @@ const Experience = () => {
                 {job.summary}
               </p>
             )}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>
