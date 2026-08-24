@@ -84,7 +84,7 @@ export const publications = [
     venue: "arXiv",
     date: "Apr 2025",
     summary:
-      "Turns out smaller architectures hold their own against transformers in Doom.",
+      "Benchmarks Deep Transformer Q-Networks and Decision Transformers against traditional RL in VizDoom, where the transformer approaches lose in both the online and offline settings.",
     url: "https://arxiv.org/abs/2504.17891",
   },
 ];
