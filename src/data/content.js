@@ -97,14 +97,12 @@ export const publications = [
 export const projects = [
   {
     name: "Flash Attention Triton Kernel",
-    stack: ["Python", "Triton", "CUDA"],
     desc: "Wrote attention from scratch at the GPU level to understand what makes it fast.",
     url: "https://github.com/alys28",
   },
   {
     name: "Artificial Sign Language",
     meta: "ISEF 2023",
-    stack: ["Python", "TensorFlow", "OpenCV", "C++"],
     desc: "A camera that reads sign language and types out what it sees. Took it to ISEF with Team Canada.",
     url: "https://github.com/alys28",
   },

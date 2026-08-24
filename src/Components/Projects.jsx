@@ -31,9 +31,6 @@ const Projects = () => {
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {project.desc}
             </p>
-            <p className="mt-2 font-mono text-xs text-muted">
-              {project.stack.join(" · ")}
-            </p>
           </li>
         ))}
       </ol>
