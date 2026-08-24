@@ -107,7 +107,7 @@ export const awards = [
   {
     name: "UofTHacks — Cohere First Prize",
     meta: "2024",
-    desc: "Re.live: brings old photos to life by matching them to music with Cohere's classification and RAG, then animating them with the dance moves to match.",
+    desc: "Re.live: animates old photos with a stable diffusion model, implanting dance moves into the image, then matches them to music with Cohere's classification and RAG.",
     url: "https://devpost.com/software/retro-act",
   },
 ];
