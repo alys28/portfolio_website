@@ -3,7 +3,7 @@ export const profile = {
   tagline:
     "CS + Physics at UWaterloo. ML researcher in post-training and diffusion models.",
   bio: [
-    "I'm fascinated by how machine learning models learn, reason, and improve themselves. My research centers on post-training methods, generative modeling, and building rigorous ways to evaluate whether models actually understand what they're doing, rather than just performing well on paper. I'm especially drawn to problems at the intersection of reinforcement learning and generative models, where small architectural or training choices can unlock surprising new capabilities.",
+    "I'm interested in how machine learning systems learn, reason, and improve themselves. My research centers on post-training methods, reinforcement learning, and generative modeling, particularly problems where small architectural or training choices can unlock surprising new capabilities. Right now, I'm focused on diffusion models for image generation, working on ways to give them the ability to self-correct as they generate.",
   ],
   email: "ashariff@uwaterloo.ca",
   github: "https://github.com/alys28",
