@@ -5,6 +5,9 @@ export const profile = {
   email: "ashariff@uwaterloo.ca",
   github: "https://github.com/alys28",
   linkedin: "https://www.linkedin.com/in/aly-shariff",
+  scholar:
+    "https://scholar.google.ca/citations?hl=en&view_op=list_works&gmla=AEk_c1s1hQUHUDLxYODtAbfz0IGOJmkqS6zHHezicBy8TkO6oKQ3ChT0OVVcXdIW7Ygqt6BvRh3Rc-cssORzAdfCQCPAPY4qqPhxicaRZ5A&user=3DhkFAUAAAAJ",
+  x: "https://x.com/aly_s28",
 };
 
 export const education = {
@@ -79,11 +82,11 @@ export const publications = [
       "VectorGym: A Multi-Task Benchmark for SVG Code Generation and Manipulation",
     authors:
       "Juan A. Rodriguez, Haotian Zhang, Abhay Puri, et al. (incl. Aly Shariff)",
-    venue: "ACL, under review",
+    venue: "EMNLP 2026",
     date: "Feb 2026",
     summary:
       "A benchmark for whether models can actually draw with code, not just describe pictures.",
-    url: null,
+    url: "https://arxiv.org/abs/2603.29852",
   },
   {
     title: "Do We Need Transformers to Play FPS Video Games?",
@@ -105,7 +108,7 @@ export const projects = [
   },
   {
     name: "Artificial Sign Language",
-    meta: "ISEF 2023 · $15K+ in awards",
+    meta: "ISEF 2023",
     stack: ["Python", "TensorFlow", "OpenCV", "C++"],
     desc: "A camera that reads sign language and types out what it sees. Took it to ISEF with Team Canada.",
     url: "https://github.com/alys28",

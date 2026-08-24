@@ -29,6 +29,22 @@ const Home = () => {
         >
           LinkedIn
         </a>
+        <a
+          className="underline underline-offset-4 decoration-rule hover:decoration-ink"
+          href={profile.scholar}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Google Scholar
+        </a>
+        <a
+          className="underline underline-offset-4 decoration-rule hover:decoration-ink"
+          href={profile.x}
+          target="_blank"
+          rel="noreferrer"
+        >
+          X
+        </a>
       </div>
     </section>
   );

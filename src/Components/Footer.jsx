@@ -25,6 +25,22 @@ const Footer = () => {
           >
             LinkedIn
           </a>
+          <a
+            className="hover:text-ink"
+            href={profile.scholar}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Scholar
+          </a>
+          <a
+            className="hover:text-ink"
+            href={profile.x}
+            target="_blank"
+            rel="noreferrer"
+          >
+            X
+          </a>
         </div>
       </div>
     </footer>
