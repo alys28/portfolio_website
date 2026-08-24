@@ -1,7 +1,7 @@
 export const profile = {
   name: "Aly Shariff",
   tagline:
-    "Computer Science student at the University of Waterloo working on machine learning research — post-training, reasoning, and evaluation.",
+    "CS + Physics at UWaterloo. ML researcher in post-training and diffusion models.",
   email: "ashariff@uwaterloo.ca",
   github: "https://github.com/alys28",
   linkedin: "https://www.linkedin.com/in/aly-shariff",
@@ -19,6 +19,8 @@ export const experience = [
   {
     role: "Researcher Intern",
     org: "Baseten",
+    summary:
+      "Making large models cheaper to serve and better at staying coherent over long tasks.",
     url: "https://www.baseten.co",
     location: "San Francisco, CA",
     period: "Sep 2026 – Dec 2026",
@@ -30,6 +32,8 @@ export const experience = [
   {
     role: "Research Intern",
     org: "Vector Institute",
+    summary:
+      "Teaching image models to notice their own mistakes and fix them mid-generation.",
     url: "https://vectorinstitute.ai",
     sub: "with Prof. Pascal Poupart",
     location: "Toronto, ON",
@@ -42,6 +46,8 @@ export const experience = [
   {
     role: "Research Collaborator",
     org: "Mila – Quebec AI Institute",
+    summary:
+      "Getting vision models to write SVG code, and figuring out where they fall apart.",
     url: "https://mila.quebec",
     location: "Montreal, QC (Remote)",
     period: "Jul 2025 – Sep 2025",
@@ -52,6 +58,8 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "8090",
+    summary:
+      "Built the tooling that tells you whether an AI agent is actually working.",
     location: "Toronto, ON",
     period: "May 2025 – Aug 2025",
     points: [
@@ -62,6 +70,8 @@ export const experience = [
   {
     role: "Machine Learning Researcher",
     org: "University of Waterloo",
+    summary:
+      "Answering a statistics question: when a forecast keeps updating, how do you score it?",
     sub: "with Prof. Greg Rice and Jeffrey Negrea",
     location: "Waterloo, ON",
     period: "Jan 2025 – May 2026",
@@ -73,6 +83,8 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "TD Bank",
+    summary:
+      "Catching phishing emails with a model that explains why it flagged them.",
     sub: "TD Invent, Enterprise Innovation",
     location: "Toronto, ON",
     period: "May 2024 – Aug 2024",
@@ -91,6 +103,8 @@ export const publications = [
       "Juan A. Rodriguez, Haotian Zhang, Abhay Puri, et al. (incl. Aly Shariff)",
     venue: "ACL, under review",
     date: "Feb 2026",
+    summary:
+      "A benchmark for whether models can actually draw with code, not just describe pictures.",
     url: null,
   },
   {
@@ -98,6 +112,8 @@ export const publications = [
     authors: "K. Batth, K. Sethi, A. Shariff, L. Shi, H. Patel",
     venue: "arXiv",
     date: "Apr 2025",
+    summary:
+      "Turns out smaller architectures hold their own against transformers in Doom.",
     url: "https://arxiv.org/abs/2504.17891",
   },
 ];
@@ -106,33 +122,15 @@ export const projects = [
   {
     name: "Flash Attention Triton Kernel",
     stack: ["Python", "Triton", "CUDA"],
-    desc: "Implemented forward and backward passes in Triton with online softmax, memory tiling, and custom mask support.",
+    desc: "Wrote attention from scratch at the GPU level to understand what makes it fast.",
     url: "https://github.com/alys28",
   },
   {
     name: "Artificial Sign Language",
     meta: "ISEF 2023 · $15K+ in awards",
     stack: ["Python", "TensorFlow", "OpenCV", "C++"],
-    desc: "Trained LSTMs and CNNs on a custom augmented dataset for sign-language-to-English translation across 25 gestures. Represented Team Canada at ISEF 2023 in Dallas.",
+    desc: "A camera that reads sign language and types out what it sees. Took it to ISEF with Team Canada.",
     url: "https://github.com/alys28",
   },
 ];
 
-export const skills = [
-  {
-    label: "Languages",
-    items: ["Python", "C++", "JavaScript", "TypeScript", "R", "Bash", "C", "SQL", "CUDA"],
-  },
-  {
-    label: "Machine Learning",
-    items: ["PyTorch", "TensorFlow", "Triton", "vLLM", "HuggingFace Transformers", "SFT", "GRPO", "RLHF", "DDP/FSDP", "DeepSpeed"],
-  },
-  {
-    label: "Libraries",
-    items: ["NumPy", "Pandas", "SK-Learn", "OpenCV", "Docker", "GCP", "Azure", "AWS", "MongoDB", "PostgreSQL"],
-  },
-  {
-    label: "Tooling",
-    items: ["Git", "LangChain", "Pinecone", "Firebase", "Weights & Biases", "React", "Flask", "Node.js"],
-  },
-];

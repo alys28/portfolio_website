@@ -31,6 +31,11 @@ const Experience = () => {
               {job.location}
               {job.note ? ` · ${job.note}` : ""}
             </p>
+            {job.summary && (
+              <p className="mt-3 text-sm leading-relaxed text-ink">
+                {job.summary}
+              </p>
+            )}
             <ul className="mt-3 space-y-2">
               {job.points.map((point) => (
                 <li

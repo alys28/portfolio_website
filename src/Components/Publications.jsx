@@ -26,6 +26,11 @@ const Publications = () => {
             </div>
             <p className="mt-1 text-sm text-muted">{pub.authors}</p>
             <p className="mt-1 font-mono text-xs text-muted">{pub.venue}</p>
+            {pub.summary && (
+              <p className="mt-2 text-sm leading-relaxed text-ink">
+                {pub.summary}
+              </p>
+            )}
           </li>
         ))}
       </ol>
