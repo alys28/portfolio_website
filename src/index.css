@@ -9,6 +9,8 @@
   --color-ink: #171614;
   --color-muted: #55524d;
   --color-rule: #dedbd4;
+  --color-seal: #dcd8ce;
+  --color-flap: #cfcabd;
 
   --container-content: 44rem;
 }
@@ -22,4 +24,97 @@ body {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   font-family: var(--font-sans);
+}
+
+/* Opening seal: the flap hinges up, the body drops away, and the page
+   behind it settles in. Runs once per session; skipped entirely when the
+   visitor prefers reduced motion. */
+@keyframes intro-flap-open {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(-115deg);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-body-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-content-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-flap {
+  transform-origin: top center;
+  animation: intro-flap-open 0.75s cubic-bezier(0.6, 0.02, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.intro-overlay {
+  animation: intro-body-drop 0.7s cubic-bezier(0.55, 0.05, 0.3, 1) 0.45s forwards;
+  will-change: transform, opacity;
+}
+
+.intro-stage {
+  perspective: 1400px;
+}
+
+/* The flap's lower edge, and the creases on the body, are what make the
+   motion read as an envelope rather than a blank panel. */
+.fill-flap {
+  fill: var(--color-flap);
+}
+
+.stroke-flapline {
+  stroke: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  stroke-width: 1px;
+}
+
+/* The lower panels of the envelope, meeting in a soft V. */
+.intro-seam {
+  background-image: linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 16%, transparent) 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom left,
+      transparent calc(50% - 0.5px),
+      color-mix(in srgb, var(--color-ink) 16%, transparent) 50%,
+      transparent calc(50% + 0.5px)
+    );
+}
+
+.intro-content {
+  animation: intro-content-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-flap,
+  .intro-overlay,
+  .intro-content {
+    animation: none;
+  }
 }

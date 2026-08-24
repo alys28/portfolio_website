@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { useIntroPlaying } from "./EnvelopeIntro";
 
 // Fades content in as it scrolls into view. Fires once, then stops observing.
 const Reveal = ({ children, as: Tag = "div", delay = 0, className = "" }) => {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
+  const introPlaying = useIntroPlaying();
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || introPlaying) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) {
@@ -23,12 +25,12 @@ const Reveal = ({ children, as: Tag = "div", delay = 0, className = "" }) => {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [introPlaying]);
 
   return (
     <Tag
