@@ -5,10 +5,10 @@
   --font-sans: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-paper: #eceae5;
+  --color-paper: #f2f1ed;
   --color-ink: #171614;
   --color-muted: #55524d;
-  --color-rule: #d6d3cc;
+  --color-rule: #dedbd4;
 
   --container-content: 44rem;
 }
