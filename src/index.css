@@ -170,3 +170,127 @@ body {
     animation: none;
   }
 }
+
+/* Blog post body. The markdown is rendered to plain HTML at build time, so the
+   elements are styled here rather than with utility classes at the call site.
+   Everything resolves through the same ink/paper/muted/rule tokens as the rest
+   of the site, which is what carries the post into dark mode unchanged. */
+.prose-post {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-post > div > *:first-child {
+  margin-top: 0;
+}
+
+.prose-post h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prose-post h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.prose-post p {
+  margin: 1.15rem 0;
+}
+
+.prose-post strong {
+  font-weight: 600;
+}
+
+.prose-post a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-rule);
+}
+
+.prose-post a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.prose-post ul,
+.prose-post ol {
+  margin: 1.15rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose-post ul {
+  list-style: disc;
+}
+
+.prose-post ol {
+  list-style: decimal;
+}
+
+.prose-post li {
+  margin: 0.4rem 0;
+}
+
+.prose-post blockquote {
+  margin: 1.5rem 0;
+  border-left: 2px solid var(--color-rule);
+  padding-left: 1rem;
+  color: var(--color-muted);
+}
+
+.prose-post hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Inline code sits inside running prose, so it is sized down to keep the line
+   rhythm rather than standing off it. */
+.prose-post code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: color-mix(in srgb, var(--color-rule) 45%, transparent);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+.prose-post pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--color-rule) 22%, transparent);
+  /* Kernel listings run wide; they scroll inside the block so the page itself
+     never picks up a horizontal scrollbar. */
+  overflow-x: auto;
+}
+
+.prose-post pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* Display math can exceed the measure on narrow screens; it scrolls in place
+   for the same reason code blocks do. */
+.prose-post .math-block {
+  margin: 1.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.prose-post .katex {
+  /* KaTeX defaults to 1.21em, which overpowers a serif body face. */
+  font-size: 1.05em;
+}
+
+.prose-post .katex-display {
+  margin: 0;
+}

@@ -7,6 +7,7 @@ import EnvelopeIntro, {
 } from "./Components/EnvelopeIntro";
 import HomePage from "./Pages/HomePage";
 import BlogPage from "./Pages/BlogPage";
+import BlogPost from "./Pages/BlogPost";
 
 function App() {
   const introPlaying = useIntro();
@@ -21,6 +22,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
