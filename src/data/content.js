@@ -26,10 +26,9 @@ export const experience = [
     role: "Research Scientist Intern",
     org: "Baseten",
     summary:
-      "Incoming researcher on post-training: KV cache compression, continual learning, and long-horizon RL.",
+      "Researched exploration in LLM post-training: parameter-space noise and a hybrid CEM–GRPO algorithm.",
     url: "https://www.baseten.co",
     period: "Sep 2026 – Dec 2026",
-    note: "Incoming",
   },
   {
     role: "Research Intern",
