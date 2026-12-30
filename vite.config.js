@@ -23,7 +23,7 @@ const postsPlugin = () => {
       // page reflects the change without a manual restart.
       server.watcher.add(POSTS_DIR);
       const reload = (file) => {
-        if (!file.startsWith(POSTS_DIR) || !file.endsWith(".md")) return;
+        if (!file.startsWith(POSTS_DIR) || !/\.(md|svg|html)$/.test(file)) return;
         const mod = server.moduleGraph.getModuleById(resolvedId);
         if (mod) server.moduleGraph.invalidateModule(mod);
         server.ws.send({ type: "full-reload" });

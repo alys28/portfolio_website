@@ -106,6 +106,42 @@ const mathBlockPlugin = (md) => {
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true })
   .use(mathBlockPlugin);
 
+// A relative image ending in .svg or .html is a figure kept beside the posts.
+// It is inlined rather than linked so it picks up the page's fonts and color
+// tokens, dark mode included. `{{ALT}}` in the file takes the image's alt text.
+const defaultImage = md.renderer.rules.image;
+
+md.renderer.rules.image = (tokens, idx, options, env, self) => {
+  const src = tokens[idx].attrGet("src");
+  if (!/^figures\/.+\.(svg|html)$/.test(src)) {
+    return defaultImage(tokens, idx, options, env, self);
+  }
+  const alt = self.renderInlineAsText(tokens[idx].children, options, env);
+  const figure = fs.readFileSync(path.join(POSTS_DIR, src), "utf8");
+  return `<div class="figure">${figure.replace("{{ALT}}", () => md.utils.escapeHtml(alt))}</div>`;
+};
+
+// A figure's markup is block level, which a <p> cannot hold, so the paragraph
+// around it is hidden.
+md.core.ruler.push("figure_blocks", (state) => {
+  state.tokens.forEach((token, i) => {
+    const [first, ...rest] = token.children ?? [];
+    if (first?.type === "image" && !rest.length && /^figures\//.test(first.attrGet("src"))) {
+      state.tokens[i - 1].hidden = true;
+      state.tokens[i + 1].hidden = true;
+    }
+  });
+});
+
+// "Figure 1. …" paragraphs are captions.
+md.core.ruler.push("figure_captions", (state) => {
+  state.tokens.forEach((token, i) => {
+    if (token.type === "inline" && /^Figure \d+\./.test(token.content)) {
+      state.tokens[i - 1].attrJoin("class", "caption");
+    }
+  });
+});
+
 // External links open in a new tab; the post body is trusted, authored content.
 const defaultLinkOpen =
   md.renderer.rules.link_open ||

@@ -294,3 +294,102 @@ body {
 .prose-post .katex-display {
   margin: 0;
 }
+
+/* Post figures. They are inlined at build time (see renderPosts.js), so they
+   draw with the same type and color tokens as the text around them. */
+.prose-post .figure {
+  margin-top: 2rem;
+  /* Drawings keep a legible size on narrow screens and scroll in place. */
+  overflow-x: auto;
+}
+
+.prose-post .caption {
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: auto;
+}
+
+.figure text {
+  fill: var(--color-ink);
+  font-size: 15px;
+}
+
+.figure .note {
+  fill: var(--color-muted);
+  font-size: 13px;
+}
+
+.figure .tick {
+  fill: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.figure .box {
+  fill: none;
+  stroke: var(--color-muted);
+}
+
+.figure .dashed,
+.figure .base {
+  stroke-dasharray: 4 4;
+}
+
+.figure .edge,
+.figure .base {
+  fill: none;
+  stroke: var(--color-muted);
+}
+
+.figure .head {
+  fill: var(--color-muted);
+}
+
+.figure .grid {
+  stroke: var(--color-rule);
+}
+
+.figure .series {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.fig-grid,
+.fig-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .fig-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.figure figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.figure figure span {
+  display: block;
+  margin-top: 0.35rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
